@@ -232,6 +232,7 @@ a{color:#0B0B0C}a:hover{color:#0B0B0C;text-decoration-thickness:2px}
 <div class="mono" style="padding: 12px 24px; border-bottom: 2px solid #0B0B0C; font-size: 12px; background: #0B0B0C; color: #F3F1EC">Enquiry form</div>
 <div id="form-wrap">
 <form id="enquiry" style="padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px">
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Full name *<input type="text" name="name" required="" autocomplete="name" style="min-height: 48px; padding: 0 14px; border: 1px solid #0B0B0C; background: #F3F1EC; font: 16px Manrope, system-ui, sans-serif"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Company<input type="text" name="company" autocomplete="organization" style="min-height: 48px; padding: 0 14px; border: 1px solid #0B0B0C; background: #F3F1EC; font: 16px Manrope, system-ui, sans-serif"></label>
@@ -247,8 +248,8 @@ a{color:#0B0B0C}a:hover{color:#0B0B0C;text-decoration-thickness:2px}
 </div>
 <div id="form-sent" hidden>
 <div style="padding: 40px 24px; display: flex; flex-direction: column; gap: 12px">
-<h3 style="margin: 0; font-size: 26px; font-weight: 700">Thank you — your enquiry is ready to send.</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #0B0B0C">Your email app should now open with your enquiry filled in. Please press Send. If it doesn’t open, email <a href="mailto:info@sotiriadisltd.co.uk">info@sotiriadisltd.co.uk</a> or call <a href="tel:+447447467773">+44 7447 467773</a>.</p>
+<h3 id="sent-title" style="margin: 0; font-size: 26px; font-weight: 700">Thank you — your enquiry has been sent.</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #0B0B0C" id="sent-text">I’ll get back to you as soon as possible.</p>
 </div>
 </div>
 </div>
@@ -349,7 +350,7 @@ if (mq.addEventListener) mq.addEventListener('change', kick);
 kick();}
 
 var cv=document.getElementById('portrait'); if(cv) setupPortrait(cv);
-var f=document.getElementById('enquiry'); if(f) f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f),g=function(k){return (d.get(k)||'').toString().trim();};var sub='Website enquiry: '+g('service')+(g('location')?' ('+g('location')+')':'');var body='Name: '+g('name')+'\nCompany: '+g('company')+'\nEmail: '+g('email')+'\nPhone: '+g('phone')+'\nService: '+g('service')+'\nProject location: '+g('location')+'\n\n'+g('message');window.location.href='mailto:info@sotiriadisltd.co.uk?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);document.getElementById('form-wrap').hidden=true;document.getElementById('form-sent').hidden=false;});
+var f=document.getElementById('enquiry'); if(f) f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f),g=function(k){return (d.get(k)||'').toString().trim();};if(d.get('botcheck'))return;var btn=f.querySelector('button[type=submit]');var sub='Website enquiry: '+g('service')+(g('location')?' ('+g('location')+')':'');var body='Name: '+g('name')+'\nCompany: '+g('company')+'\nEmail: '+g('email')+'\nPhone: '+g('phone')+'\nService: '+g('service')+'\nProject location: '+g('location')+'\n\n'+g('message');var done=function(ok){document.getElementById('form-wrap').hidden=true;document.getElementById('form-sent').hidden=false;if(!ok){document.getElementById('sent-title').textContent='Thank you — your enquiry is ready to send.';document.getElementById('sent-text').innerHTML='Your email app should now open with your enquiry filled in. Please press Send. If it doesn’t open, email <a href="mailto:info@sotiriadisltd.co.uk">info@sotiriadisltd.co.uk</a> or call <a href="tel:+447447467773">+44 7447 467773</a>.';window.location.href='mailto:info@sotiriadisltd.co.uk?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);}};if(btn){btn.disabled=true;btn.textContent='Sending…';}fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'c75e0af0-4ee1-477c-b2af-bdac6a4cb662',subject:sub,from_name:'Sotiriadis Ltd website',replyto:g('email'),name:g('name'),company:g('company'),email:g('email'),phone:g('phone'),service:g('service'),location:g('location'),message:g('message')})}).then(function(r){return r.json();}).then(function(j){done(!!(j&&j.success));}).catch(function(){done(false);});});
 var cw=document.getElementById('cookie-wrap');
 function choice(){try{return localStorage.getItem('cookie-choice')}catch(e){return null}}
 function setChoice(v){try{localStorage.setItem('cookie-choice',v)}catch(e){} if(cw) cw.hidden=true;}
