@@ -290,10 +290,15 @@ const HOT = ['#0B0B0C'];
 function setupPortrait(cv){
 const ctx = cv.getContext('2d');
 if (!ctx) return;
-const st = { mx: -1e4, my: -1e4, raf: 0, cur: new Float32Array(COLS * ROWS) };
+const st = { mx: -1e4, my: -1e4, raf: 0, cur: new Float32Array(COLS * ROWS), vis: true, last: 0 };
 const mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-const draw = () => {
+const live = () => !mq.matches && st.vis && !document.hidden;
+const draw = (ts) => {
 st.raf = 0;
+const now = (typeof ts === 'number' ? ts : performance.now());
+if (live() && st.mx < -1e3 && now - st.last < 45) { st.raf = requestAnimationFrame(draw); return; }
+st.last = now;
+const tt = live() ? now / 1000 : 0;
 const r = cv.getBoundingClientRect();
 if (!r.width) return;
 const dpr = window.devicePixelRatio || 1;
@@ -307,7 +312,10 @@ ctx.textBaseline = 'top'; ctx.textAlign = 'center';
 const R = r.width * 0.2;
 let moving = false;
 for (let i = 0; i < GRID.length; i++) {
-const c = PHRASE[i % PHRASE.length];
+const ph = (i * 2.399963) % 6.2832; const sp = 0.035 + ((i * 7919) % 97) / 1600;
+const flick = live() ? Math.sin(tt * sp + ph) : 0;
+const swap = live() && Math.sin(tt * 0.07 + ph * 3.1) > 0.998 ? 11 : 0;
+const c = PHRASE[(i + swap) % PHRASE.length];
 const x = (i % COLS) * cw, y = Math.floor(i / COLS) * ch;
 const dx = x + cw / 2 - st.mx, dy = y + ch / 2 - st.my;
 const d = Math.sqrt(dx * dx + dy * dy);
@@ -316,7 +324,7 @@ const h = st.cur[i] + (target - st.cur[i]) * 0.18;
 st.cur[i] = h;
 if (Math.abs(target - h) > 0.01) moving = true;
 if (c === ' ') continue;
-const a = LV.indexOf(GRID[i]) / 35;
+const a0 = LV.indexOf(GRID[i]) / 35; const a = Math.max(0, Math.min(1, a0 * (1 + flick * 0.28)));
 const vis = Math.max(a, h * 0.85);
 if (vis < 0.06) continue;
 let ox = 0, oy = 0;
@@ -326,13 +334,16 @@ else { ctx.fillStyle = '#0B0B0C'; ctx.globalAlpha = vis; }
 ctx.fillText(c, x + cw / 2 + ox, y + oy);
 }
 ctx.globalAlpha = 1;
-if (moving) st.raf = requestAnimationFrame(draw);
+if (moving || live()) st.raf = requestAnimationFrame(draw);
 };
 const kick = () => { if (!st.raf) st.raf = requestAnimationFrame(draw); };
 cv.addEventListener('pointermove', (e) => { const r = cv.getBoundingClientRect(); st.mx = e.clientX - r.left; st.my = e.clientY - r.top; kick(); });
 cv.addEventListener('pointerleave', () => { st.mx = -1e4; st.my = -1e4; kick(); });
 if (window.ResizeObserver) { window._ro = new ResizeObserver(kick); window._ro.observe(cv); }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(kick);
+if (window.IntersectionObserver) { new IntersectionObserver((es) => { st.vis = es[0].isIntersecting; kick(); }).observe(cv); }
+document.addEventListener('visibilitychange', kick);
+if (mq.addEventListener) mq.addEventListener('change', kick);
 
 kick();}
 
