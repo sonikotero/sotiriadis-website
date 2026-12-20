@@ -230,8 +230,8 @@ a{color:#0B0B0C}a:hover{color:#0B0B0C;text-decoration-thickness:2px}
 </div>
 <div id="form-sent" hidden>
 <div style="padding: 40px 24px; display: flex; flex-direction: column; gap: 12px">
-<h3 style="margin: 0; font-size: 26px; font-weight: 700">Thank you — your enquiry has been sent.</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #0B0B0C">I’ll get back to you as soon as possible.</p>
+<h3 style="margin: 0; font-size: 26px; font-weight: 700">Thank you — your enquiry is ready to send.</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #0B0B0C">Your email app should now open with your enquiry filled in. Please press Send. If it doesn’t open, email <a href="mailto:info@sotiriadisltd.co.uk">info@sotiriadisltd.co.uk</a> or call <a href="tel:+447447467773">+44 7447 467773</a>.</p>
 </div>
 </div>
 </div>
@@ -321,7 +321,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(kick);
 kick();}
 
 var cv=document.getElementById('portrait'); if(cv) setupPortrait(cv);
-var f=document.getElementById('enquiry'); if(f) f.addEventListener('submit',function(e){e.preventDefault();document.getElementById('form-wrap').hidden=true;document.getElementById('form-sent').hidden=false;});
+var f=document.getElementById('enquiry'); if(f) f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f),g=function(k){return (d.get(k)||'').toString().trim();};var sub='Website enquiry: '+g('service')+(g('location')?' ('+g('location')+')':'');var body='Name: '+g('name')+'\nCompany: '+g('company')+'\nEmail: '+g('email')+'\nPhone: '+g('phone')+'\nService: '+g('service')+'\nProject location: '+g('location')+'\n\n'+g('message');window.location.href='mailto:info@sotiriadisltd.co.uk?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);document.getElementById('form-wrap').hidden=true;document.getElementById('form-sent').hidden=false;});
 var cw=document.getElementById('cookie-wrap');
 function choice(){try{return localStorage.getItem('cookie-choice')}catch(e){return null}}
 function setChoice(v){try{localStorage.setItem('cookie-choice',v)}catch(e){} if(cw) cw.hidden=true;}
