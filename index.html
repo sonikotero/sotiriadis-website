@@ -309,7 +309,7 @@ if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 ctx.clearRect(0, 0, r.width, r.height);
 const cw = r.width / COLS, ch = r.height / ROWS;
-ctx.font = '600 ' + (cw * 1.5).toFixed(2) + 'px Manrope, system-ui, sans-serif';
+const FN = '600 ' + (cw * 1.5).toFixed(2) + 'px Manrope, system-ui, sans-serif'; const FB = '800 ' + (cw * 1.72).toFixed(2) + 'px Manrope, system-ui, sans-serif'; let fcur = FN; ctx.font = FN;
 ctx.textBaseline = 'top'; ctx.textAlign = 'center';
 const R = r.width * 0.2;
 let moving = false;
@@ -330,8 +330,8 @@ const a0 = LV.indexOf(GRID[i]) / 35; const a = Math.max(0, Math.min(1, a0 * (1 +
 const vis = Math.max(a, h * 0.85);
 if (vis < 0.06) continue;
 let ox = 0, oy = 0;
-if (h > 0.02 && !mq.matches && d > 0) { ox = dx / d * h * 7; oy = dy / d * h * 7; }
-if (h > 0.2) { ctx.fillStyle = HOT[Math.floor(i / 7) % HOT.length]; ctx.globalAlpha = Math.min(1, 0.45 + h); }
+
+if (h > 0.12) { ctx.fillStyle = '#0B0B0C'; ctx.globalAlpha = Math.min(1, 0.55 + h * 1.2); }
 else { ctx.fillStyle = '#0B0B0C'; ctx.globalAlpha = vis; }
 ctx.fillText(c, x + cw / 2 + ox, y + oy);
 }
