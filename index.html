@@ -48,7 +48,7 @@ a{color:#0B0B0C}a:hover{color:#0B0B0C;text-decoration-thickness:2px}
 <section id="top" class="grid-bg" style="border-bottom: 2px solid #0B0B0C">
 <div style="max-width: 1280px; margin: 0 auto; padding: 72px 32px 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 48px; align-items: end">
 <div style="display: flex; flex-direction: column; gap: 28px">
-<span class="mono" style="font-size: 13px; color: #0B0B0C">Drg. 000 — Practice overview</span>
+<span style="display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline"><span class="mono" style="font-size: 13px; color: #0B0B0C">Drg. 000 — Practice overview</span><span id="sitelog" class="mono" aria-live="off" style="font-size: 13px; color: #0B0B0C; opacity: .7"></span></span>
 <h1 style="margin: 0; font-size: clamp(44px, 5.4vw, 76px); line-height: 1.0; font-weight: 700; letter-spacing: -0.025em">Building Regulations &amp; Building Safety Act Consultancy</h1>
 <p style="margin: 0; font-size: 20px; line-height: 1.5; max-width: 560px; color: #0B0B0C">Independent technical support for Building Control and BSR submissions, from first application to approval, including resubmissions of rejected applications.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
@@ -359,6 +359,13 @@ if(cw && !choice()) cw.hidden=false;
 ['accept','reject'].forEach(function(k){var b=document.getElementById('cookie-'+k); if(b) b.addEventListener('click',function(){setChoice(k==='accept'?'accepted':'rejected')});});
 var o=document.getElementById('cookie-open'); if(o) o.addEventListener('click',function(){if(cw) cw.hidden=false;});
 
+</script>
+<script>
+(function(){var el=document.getElementById('sitelog');if(!el)return;var wx='';
+var W={0:'Clear',1:'Mainly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',56:'Freezing drizzle',57:'Freezing drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',71:'Light snow',73:'Snow',75:'Heavy snow',77:'Snow',80:'Showers',81:'Showers',82:'Heavy showers',85:'Snow showers',86:'Snow showers',95:'Thunderstorm',96:'Thunderstorm',99:'Thunderstorm'};
+function tick(){try{var d=new Date();var day=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'short',day:'2-digit',month:'short',year:'numeric'}).formatToParts(d);var g=function(t){for(var i=0;i<day.length;i++)if(day[i].type===t)return day[i].value;return'';};var tm=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',hour12:false}).format(d);el.textContent=g('weekday')+' '+g('day')+' '+g('month')+' '+g('year')+' · '+tm+' · London'+(wx?' · '+wx:'');}catch(e){}}
+function weather(){fetch('https://api.open-meteo.com/v1/forecast?latitude=51.5074&longitude=-0.1278&current=temperature_2m,weather_code&timezone=Europe%2FLondon').then(function(r){return r.json();}).then(function(j){var c=j&&j.current;if(c&&typeof c.temperature_2m==='number'){wx=Math.round(c.temperature_2m)+'°C'+(W[c.weather_code]?' · '+W[c.weather_code]:'');tick();}}).catch(function(){});}
+tick();weather();setInterval(tick,30000);setInterval(weather,1800000);})();
 </script>
 </body>
 </html>
