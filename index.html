@@ -312,9 +312,9 @@ ctx.textBaseline = 'top'; ctx.textAlign = 'center';
 const R = r.width * 0.2;
 let moving = false;
 for (let i = 0; i < GRID.length; i++) {
-const ph = (i * 2.399963) % 6.2832; const sp = 0.018 + ((i * 7919) % 97) / 3200;
+const ph = (i * 2.399963) % 6.2832; const sp = 0.009 + ((i * 7919) % 97) / 6400;
 const flick = live() ? Math.sin(tt * sp + ph) : 0;
-const swap = live() && Math.sin(tt * 0.035 + ph * 3.1) > 0.998 ? 11 : 0;
+const swap = live() && Math.sin(tt * 0.018 + ph * 3.1) > 0.998 ? 11 : 0;
 const c = PHRASE[(i + swap) % PHRASE.length];
 const x = (i % COLS) * cw, y = Math.floor(i / COLS) * ch;
 const dx = x + cw / 2 - st.mx, dy = y + ch / 2 - st.my;
