@@ -13,6 +13,14 @@ a{color:#0B0B0C}a:hover{color:#0B0B0C;text-decoration-thickness:2px}
 @media (max-width: 760px){.g3{grid-template-columns:minmax(0,1fr)!important}}
 .mono{font-family:Manrope,system-ui,sans-serif;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 .grid-bg{background-image:linear-gradient(rgba(11,11,12,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(11,11,12,.09) 1px,transparent 1px);background-size:40px 40px}
+
+.t-strip{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:20px;cursor:grab;scrollbar-width:thin;scrollbar-color:#0B0B0C transparent;-webkit-overflow-scrolling:touch}
+.t-strip.dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto;user-select:none}
+.t-strip::-webkit-scrollbar{height:4px}.t-strip::-webkit-scrollbar-thumb{background:#0B0B0C}.t-strip::-webkit-scrollbar-track{background:rgba(11,11,12,.12)}
+.t-card{flex:0 0 min(900px,86%);scroll-snap-align:start;box-sizing:border-box}
+.t-btn{width:44px;height:44px;border:1px solid #0B0B0C;background:#F3F1EC;color:#0B0B0C;font:600 18px/1 Manrope,system-ui,sans-serif;cursor:pointer}
+.t-btn:hover:not(:disabled){background:#0B0B0C;color:#F3F1EC}.t-btn:disabled{opacity:.3;cursor:default}
+@media (max-width:640px){.t-card{flex-basis:88%;padding:24px 22px 28px!important}.t-card blockquote{font-size:17px!important}}
 </style>
 <style>[hidden]{display:none!important} *{box-sizing:border-box}</style>
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -205,17 +213,17 @@ a{color:#0B0B0C}a:hover{color:#0B0B0C;text-decoration-thickness:2px}
 <div style="max-width: 1280px; margin: 0 auto; padding: 72px 32px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1px solid #0B0B0C; padding-bottom: 16px">
 <h2 style="margin: 0; font-size: 40px; font-weight: 700; letter-spacing: -0.02em"><span class="mono" style="font-size: 16px; font-weight: 500; margin-right: 16px; color: #0B0B0C">04</span>What Clients Say</h2>
-<span class="mono" style="font-size: 12px; color: #0B0B0C">Sheet 04 of 05</span>
+<div style="display: flex; align-items: center; gap: 16px"><span class="mono" style="font-size: 12px; color: #0B0B0C">Sheet 04 of 05</span><span class="mono" id="t-count" style="font-size: 12px; color: #0B0B0C">01 / 02</span><button type="button" class="t-btn" id="t-prev" aria-label="Previous testimonial">←</button><button type="button" class="t-btn" id="t-next" aria-label="Next testimonial">→</button></div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-top: 32px">
-<figure style="margin: 0; padding: 32px 32px 36px; border: 1px solid #0B0B0C; background: #F3F1EC; display: flex; flex-direction: column; gap: 20px; max-width: 860px">
+<div id="t-strip" class="t-strip" style="margin-top: 32px" tabindex="0" aria-label="Client testimonials, scroll sideways for more">
+<figure style="margin: 0; padding: 32px 32px 36px; border: 1px solid #0B0B0C; background: #F3F1EC; display: flex; flex-direction: column; gap: 20px" class="t-card">
 <div style="width: 48px; height: 6px; background: #0B0B0C"></div>
-<blockquote style="margin: 0; font-size: 22px; line-height: 1.5; font-weight: 600">“Niko's survey of 119 Shepherd's Bush Road was remarkably thorough, and his knowledge of every regulatory detail gave us real confidence. He was always there for us, before we signed the lease and throughout the works, ready to answer any question or doubt and to give us his professional opinion whenever we asked. His expertise and professionalism were a true asset as we set out on this adventure, and we're sincerely grateful.”</blockquote>
+<blockquote style="margin: 0; font-size: 20px; line-height: 1.5; font-weight: 600">“Niko's survey of 119 Shepherd's Bush Road was remarkably thorough, and his knowledge of every regulatory detail gave us real confidence. He was always there for us, before we signed the lease and throughout the works, ready to answer any question or doubt and to give us his professional opinion whenever we asked. His expertise and professionalism were a true asset as we set out on this adventure, and we're sincerely grateful.”</blockquote>
 <figcaption style="font-size: 15px; line-height: 1.5"><strong>Maria Egizia Gargini and Marco Ponsicchi</strong><br>Co-founders, Tuscany And Taste Ltd (Tartufo e Vino Toscana, Brook Green)</figcaption>
 </figure>
-<figure style="margin: 0; padding: 32px 32px 36px; border: 1px solid #0B0B0C; background: #F3F1EC; display: flex; flex-direction: column; gap: 20px; max-width: 860px">
+<figure style="margin: 0; padding: 32px 32px 36px; border: 1px solid #0B0B0C; background: #F3F1EC; display: flex; flex-direction: column; gap: 20px" class="t-card">
 <div style="width: 48px; height: 6px; background: #0B0B0C"></div>
-<blockquote style="margin: 0; font-size: 22px; line-height: 1.5; font-weight: 600"><p style="margin: 0">“I have used Nikolaos Sotiriadis of Sotiriadis Ltd twice and cannot recommend him highly enough.</p><p style="margin: 16px 0 0">His thorough inspection of a restaurant uncovered numerous legal and structural issues, saving me from a potentially disastrous purchase. He later inspected an empty commercial premises, identified further compliance problems and ensured the landlord addressed them before I acquired the lease.</p><p style="margin: 16px 0 0">Nikolaos is knowledgeable, professional and meticulous. His services are invaluable when purchasing or leasing commercial premises.”</p></blockquote>
+<blockquote style="margin: 0; font-size: 20px; line-height: 1.5; font-weight: 600"><p style="margin: 0">“I have used Nikolaos Sotiriadis of Sotiriadis Ltd twice and cannot recommend him highly enough.</p><p style="margin: 16px 0 0">His thorough inspection of a restaurant uncovered numerous legal and structural issues, saving me from a potentially disastrous purchase. He later inspected an empty commercial premises, identified further compliance problems and ensured the landlord addressed them before I acquired the lease.</p><p style="margin: 16px 0 0">Nikolaos is knowledgeable, professional and meticulous. His services are invaluable when purchasing or leasing commercial premises.”</p></blockquote>
 <figcaption style="font-size: 15px; line-height: 1.5"><strong>Stefano Cossalter</strong></figcaption>
 </figure>
 </div>
@@ -371,6 +379,19 @@ var W={0:'Clear',1:'Mainly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Fo
 function tick(){try{var d=new Date();var day=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'short',day:'2-digit',month:'short',year:'numeric'}).formatToParts(d);var g=function(t){for(var i=0;i<day.length;i++)if(day[i].type===t)return day[i].value;return'';};var tm=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',hour12:false}).format(d);el.textContent=g('weekday')+' '+g('day')+' '+g('month')+' '+g('year')+' · '+tm+' · London'+(wx?' · '+wx:'');}catch(e){}}
 function weather(){fetch('https://api.open-meteo.com/v1/forecast?latitude=51.5074&longitude=-0.1278&current=temperature_2m,weather_code&timezone=Europe%2FLondon').then(function(r){return r.json();}).then(function(j){var c=j&&j.current;if(c&&typeof c.temperature_2m==='number'){wx=Math.round(c.temperature_2m)+'°C'+(W[c.weather_code]?' · '+W[c.weather_code]:'');tick();}}).catch(function(){});}
 tick();weather();setInterval(tick,30000);setInterval(weather,1800000);})();
+</script>
+<script>
+(function(){var st=document.getElementById('t-strip');if(!st)return;var pv=document.getElementById('t-prev'),nx=document.getElementById('t-next'),ct=document.getElementById('t-count');
+var cards=st.querySelectorAll('.t-card'),n=cards.length;function pad(x){return(x<10?'0':'')+x}
+function cur(){var best=0,d=1e9;for(var i=0;i<n;i++){var dd=Math.abs(cards[i].offsetLeft-st.offsetLeft-st.scrollLeft);if(dd<d){d=dd;best=i}}return best}
+function upd(){var c=cur();ct.textContent=pad(c+1)+' / '+pad(n);pv.disabled=st.scrollLeft<4;nx.disabled=st.scrollLeft+st.clientWidth>=st.scrollWidth-4}
+function go(k){var c=Math.max(0,Math.min(n-1,cur()+k));st.scrollTo({left:cards[c].offsetLeft-st.offsetLeft})}
+pv.onclick=function(){go(-1)};nx.onclick=function(){go(1)};st.addEventListener('scroll',function(){window.requestAnimationFrame(upd)});window.addEventListener('resize',upd);
+st.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+var down=false,sx=0,sl=0,moved=false;st.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=st.scrollLeft});
+window.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>4){moved=true;st.classList.add('dragging')}if(moved)st.scrollLeft=sl-dx});
+window.addEventListener('pointerup',function(){if(!down)return;down=false;if(moved){st.classList.remove('dragging');go(0)}});
+upd()})();
 </script>
 </body>
 </html>
