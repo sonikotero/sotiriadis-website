@@ -304,11 +304,11 @@ a{color:#0B0B0C}a:hover{color:#0B0B0C;text-decoration-thickness:2px}
 <div role="dialog" aria-label="Cookie consent" style="position: fixed; left: 24px; right: 24px; bottom: 24px; z-index: 10; max-width: 880px; margin: 0 auto; background: #FFFFFF; border: 2px solid #0B0B0C; box-shadow: 8px 8px 0 #0B0B0C; display: flex; flex-wrap: wrap; align-items: center; gap: 20px; padding: 20px 24px">
 <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 6px">
 <span class="mono" style="font-size: 12px">Cookies</span>
-<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #0B0B0C">We use essential cookies to make this site work. With your consent, we’d also like to use analytics cookies to understand how the site is used. See our <a href="privacy.html">Privacy Policy</a>.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #0B0B0C">We use only essential cookies to make this site work. Visits are counted anonymously with GoatCounter, which uses no cookies. See our <a href="privacy.html">Privacy Policy</a>.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
-<button type="button" id="cookie-reject" style="min-height: 48px; padding: 0 22px; background: #FFFFFF; color: #0B0B0C; border: 2px solid #0B0B0C; font: 600 15px Manrope, system-ui, sans-serif; cursor: pointer">Reject non-essential</button>
-<button type="button" id="cookie-accept" style="min-height: 48px; padding: 0 22px; background: #0B0B0C; color: #FFFFFF; border: 2px solid #0B0B0C; font: 600 15px Manrope, system-ui, sans-serif; cursor: pointer">Accept all</button>
+<button type="button" id="cookie-reject" style="display: none; min-height: 48px; padding: 0 22px; background: #FFFFFF; color: #0B0B0C; border: 2px solid #0B0B0C; font: 600 15px Manrope, system-ui, sans-serif; cursor: pointer">Reject non-essential</button>
+<button type="button" id="cookie-accept" style="min-height: 48px; padding: 0 22px; background: #0B0B0C; color: #FFFFFF; border: 2px solid #0B0B0C; font: 600 15px Manrope, system-ui, sans-serif; cursor: pointer">OK</button>
 </div>
 </div>
 </div>
@@ -411,5 +411,6 @@ window.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clien
 window.addEventListener('pointerup',function(){if(!down)return;down=false;if(moved){st.classList.remove('dragging');go(0)}});
 upd()})();
 </script>
+<script data-goatcounter="https://sotiriadis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
