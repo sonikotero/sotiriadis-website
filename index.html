@@ -357,7 +357,7 @@ const target = d < R ? 1 - d / R : 0;
 const h = st.cur[i] + (target - st.cur[i]) * 0.18;
 st.cur[i] = h;
 if (Math.abs(target - h) > 0.01) moving = true;
-if (c === ' ') continue;
+if (c === ' ' || GRID[i] === '0') continue;
 const a0 = LV.indexOf(GRID[i]) / 35; const a = Math.max(0, Math.min(1, a0 * (1 + flick * 0.28)));
 const vis = Math.max(a, h * 0.85);
 if (vis < 0.06) continue;
